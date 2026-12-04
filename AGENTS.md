@@ -12,13 +12,12 @@ Rust library for line-oriented syntax highlighting and renderer-neutral diff pre
 - Highlight kinds and `Run` offsets are byte-indexed.
 - XSH string openers in `src/languages/xsh.rs` are longest-match first.
 
-The roadmap, [docs/roadmap.md](docs/roadmap.md), holds all current and future work; its Status is the resume point.
+The roadmap, [docs/roadmap.md](docs/roadmap.md), holds current and future work. It records none yet.
 
 ## Verification
 
 `make clean` removes the checkout’s ordinary `./target` directory. It refuses a file or symlink at that path.
 
-- On macOS ARM64, `make test` passed 133 tests in 9.57 s with a fresh Cargo target and 1.18 s warm. `make lint` passed in 5.39 s. Both ran with two Cargo jobs.
 - `tests/api.rs` covers state reuse, byte and character boundaries, runs, language aliases, extension and shebang detection, and public XSH scanning.
 - `tests/golden.rs` compares syntax results with checked-in Syntect-derived fixtures. See [fixture provenance and regeneration](docs/testing-fixtures.md).
 - `tests/diff.rs` covers unified diff fixture output. `src/diff.rs` tests the structured preview and diff bounds.
