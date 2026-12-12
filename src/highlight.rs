@@ -3,6 +3,8 @@
 //! Byte-by-byte highlighter inspired by kilo/kibi. Produces one `Kind` per
 //! byte, then maps to per-char highlights for the renderer.
 
+use std::cmp::Ordering;
+
 use crate::languages::{LexerKind, RuleSet};
 
 fn utf8_char_len(first_byte: u8) -> usize {
@@ -1408,8 +1410,16 @@ fn try_operator(line: &[u8], pos: usize, ops: &[&str], hl: &mut [Kind]) -> Optio
 
 /// Binary search a **sorted** keyword list for an exact match.
 #[inline]
-fn keyword_search(id: &[u8], words: &[&str]) -> bool {
-    !words.is_empty() && words.binary_search_by(|w| w.as_bytes().cmp(id)).is_ok()
+fn keyword_search(id: &[u8], mut words: &[&str]) -> bool {
+    while !words.is_empty() {
+        let middle = words.len() / 2;
+        match words[middle].as_bytes().cmp(id) {
+            Ordering::Less => words = &words[middle + 1..],
+            Ordering::Equal => return true,
+            Ordering::Greater => words = &words[..middle],
+        }
+    }
+    false
 }
 
 /// Classify an identifier using the shared rule-table precedence.
@@ -1802,6 +1812,10 @@ fn highlight_yaml_value(val: &[u8], hl: &mut [Kind]) {
             }
             if trimmed[i] == quote {
                 i += 1;
+                if quote == b'\'' && trimmed.get(i) == Some(&quote) {
+                    i += 1;
+                    continue;
+                }
                 break;
             }
             i += 1;
@@ -2327,16 +2341,20 @@ fn bracket_pair(ch: u8) -> Option<(u8, bool)> {
 ///
 /// `get_line(idx, buf)` fills `buf` with the bytes of line `idx`. `scratch` is
 /// reused across calls. Brackets inside strings and comments count. The search
-/// stops after 1000 lines and returns `None` when it finds no match.
+/// stops after 1000 lines. It returns `None` for a start outside `line_count`
+/// or when it finds no match.
 pub fn find_bracket_match(
     pos: TextPosition,
     get_line: &mut impl FnMut(usize, &mut Vec<u8>),
     scratch: &mut Vec<u8>,
     line_count: usize,
 ) -> Option<TextPosition> {
+    if pos.line >= line_count {
+        return None;
+    }
     get_line(pos.line, scratch);
     // Convert char column to byte index
-    let byte_idx = character_column_to_byte(scratch, pos.column)?;
+    let byte_idx = character_column_to_byte(scratch, pos.column);
     if byte_idx >= scratch.len() {
         return None;
     }
@@ -2427,7 +2445,7 @@ pub fn find_quote_match(
     scratch: &mut Vec<u8>,
 ) -> Option<TextPosition> {
     get_line(pos.line, scratch);
-    let byte_idx = character_column_to_byte(scratch, pos.column)?;
+    let byte_idx = character_column_to_byte(scratch, pos.column);
     if byte_idx >= scratch.len() {
         return None;
     }
@@ -2463,9 +2481,9 @@ pub fn find_quote_match(
     None
 }
 
-fn character_column_to_byte(line: &[u8], character_column: usize) -> Option<usize> {
+fn character_column_to_byte(line: &[u8], character_column: usize) -> usize {
     if line.is_ascii() {
-        return Some(character_column.min(line.len()));
+        return character_column.min(line.len());
     }
     let mut bi = 0;
     let mut ci = 0;
@@ -2473,7 +2491,7 @@ fn character_column_to_byte(line: &[u8], character_column: usize) -> Option<usiz
         bi += utf8_char_len(line[bi]);
         ci += 1;
     }
-    Some(bi)
+    bi
 }
 
 fn byte_to_character_column(line: &[u8], byte_idx: usize) -> usize {
