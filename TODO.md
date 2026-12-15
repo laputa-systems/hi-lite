@@ -12,7 +12,7 @@ Next: 12
 ### HIL-10 · P4 · Review public APIs absent from the known editor consumer
 
 - **Area:** Needs owner · public API
-- **Where:** src/lib.rs:11, src/highlight.rs:2548, src/diff.rs:9, src/language.rs:52
+- **Where:** src/lib.rs:11, src/highlight.rs:2552, src/diff.rs:9, src/language.rs:52
 - **Problem:** The e checkout uses streaming highlighting, conversion into a buffer, detection, delimiters and XSH scanning, but has no direct call sites for the diff API, allocating byte conversion, stateless highlighting, runs, Language::from_name or Language::detect, and several Highlighter convenience methods; other consumers are unknown and these remain supported public contracts.
 - **Recommendation:** Decide whether to retain these APIs for other consumers before considering any contract change; check downstream usage beyond e.
 - **Fix with:** none
