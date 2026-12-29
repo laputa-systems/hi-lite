@@ -1,0 +1,1 @@
+{"kind":"ticket","priority":"P3","ref":{"id":"HIL-9","repo":"laputa-systems/hi-lite"},"scope":["benches/hi_lite.rs"],"state":"open","title":"Benchmark representative editor work with correctness checks","version":2}

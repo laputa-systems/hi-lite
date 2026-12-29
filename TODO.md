@@ -1,5 +1,8 @@
 Prefix: HIL
 Next: 12
+
+This file remains the authoritative queue. `work/tickets/` is a staged projection for cutover review, not a second writable queue; retain the descriptions here until the cutover is reviewed.
+
 ### HIL-9 · P3 · Benchmark representative editor work with correctness checks
 
 - **Area:** Bench · workloads
@@ -11,10 +14,10 @@ Next: 12
 
 ### HIL-10 · P4 · Review public APIs absent from the known editor consumer
 
-- **Area:** Needs owner · public API
+- **Area:** public API · consumer evidence
 - **Where:** src/lib.rs:11, src/highlight.rs:2552, src/diff.rs:9, src/language.rs:52
 - **Problem:** The e checkout uses streaming highlighting, conversion into a buffer, detection, delimiters and XSH scanning, but has no direct call sites for the diff API, allocating byte conversion, stateless highlighting, runs, Language::from_name or Language::detect, and several Highlighter convenience methods; other consumers are unknown and these remain supported public contracts.
-- **Recommendation:** Decide whether to retain these APIs for other consumers before considering any contract change; check downstream usage beyond e.
+- **Recommendation:** Check downstream usage beyond e first. Retain the supported APIs while investigating; any proposed contract change needs its own review and authorization.
 - **Fix with:** none
 - **Effort:** M
 

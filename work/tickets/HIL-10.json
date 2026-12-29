@@ -1,0 +1,1 @@
+{"kind":"ticket","priority":"P4","ref":{"id":"HIL-10","repo":"laputa-systems/hi-lite"},"scope":["src/lib.rs","src/highlight.rs","src/diff.rs","src/language.rs"],"state":"open","title":"Review public APIs absent from the known editor consumer","version":2}
