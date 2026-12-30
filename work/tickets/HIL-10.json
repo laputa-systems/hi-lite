@@ -1,0 +1,16 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/hi-lite",
+    "id": "HIL-10"
+  },
+  "title": "Review public APIs absent from the known editor consumer",
+  "priority": "P4",
+  "state": "open",
+  "problem": "The e checkout uses streaming highlighting, conversion into a buffer, detection, delimiters and XSH scanning, but has no direct call sites for the diff API, allocating byte conversion, stateless highlighting, runs, Language::from_name or Language::detect, and several Highlighter convenience methods; other consumers are unknown and these remain supported public contracts. Where: src/lib.rs:11, src/highlight.rs:2552, src/diff.rs:9, src/language.rs:52. Area: Needs owner · public API.",
+  "recommendation": "Decide whether to retain these APIs for other consumers before considering any contract change; check downstream usage beyond e.",
+  "decision_ids": [
+    "HIL-10/unused-api"
+  ]
+}

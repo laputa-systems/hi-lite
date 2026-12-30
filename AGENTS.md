@@ -31,6 +31,6 @@ The roadmap, [docs/roadmap.md](docs/roadmap.md), holds current and future work. 
 - Installation and public API: [README.md](README.md).
 - Fixture formats and regeneration: [docs/testing-fixtures.md](docs/testing-fixtures.md).
 - Benchmark workloads: [docs/benchmarks.md](docs/benchmarks.md).
-- Open findings: [TODO.md](TODO.md).
+- Open findings: [work/tickets](work/tickets).
 - Comment delimiters: [docs/rfc/HIL-3-comment-delimiters.md](docs/rfc/HIL-3-comment-delimiters.md).
 - Diff table bound: [docs/rfc/HIL-4-diff-line-table.md](docs/rfc/HIL-4-diff-line-table.md).
