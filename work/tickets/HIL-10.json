@@ -1,16 +1,1 @@
-{
-  "kind": "ticket",
-  "version": 2,
-  "ref": {
-    "repo": "laputa-systems/hi-lite",
-    "id": "HIL-10"
-  },
-  "title": "Review public APIs absent from the known editor consumer",
-  "priority": "P4",
-  "state": "open",
-  "problem": "The e checkout uses streaming highlighting, conversion into a buffer, detection, delimiters and XSH scanning, but has no direct call sites for the diff API, allocating byte conversion, stateless highlighting, runs, Language::from_name or Language::detect, and several Highlighter convenience methods; other consumers are unknown and these remain supported public contracts. Where: src/lib.rs:11, src/highlight.rs:2552, src/diff.rs:9, src/language.rs:52. Area: Needs owner · public API.",
-  "recommendation": "Decide whether to retain these APIs for other consumers before considering any contract change; check downstream usage beyond e.",
-  "decision_ids": [
-    "HIL-10/unused-api"
-  ]
-}
+{"decision_ids":["HIL-10/unused-api"],"done_when":["The hi-lite maintainer verifies public exports and runs make test, including the API and diff suites. Recheck e against the candidate crate for any public behavior change.","Document consumer coverage and unknowns. Preserve the existing exports and supported behavior unless a separately reviewed compatibility change has a migration and downstream proof."],"kind":"ticket","priority":"P4","problem":"The e editor at 14620d2935498c690e62878e02dca73530731852 uses streaming highlighting, buffer conversion, extension and shebang detection, delimiters and XSH scanning. It has no direct calls to diff previews, allocating conversion, stateless highlighting, runs or Language::from_name and Language::detect. These remain public APIs. Other consumers are unknown.","recommendation":"Keep the published APIs. A search of one consumer cannot justify a breaking removal. Require a downstream inventory and a tested migration before proposing any contraction.","ref":{"id":"HIL-10","repo":"laputa-systems/hi-lite"},"scope":["src/lib.rs","src/highlight.rs","src/diff.rs","src/language.rs","tests/api.rs","tests/diff.rs"],"state":"open","title":"Keep supported highlighting and diff APIs covered by consumer tests","version":2}
