@@ -1,0 +1,16 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/hi-lite",
+    "id": "HIL-11"
+  },
+  "title": "Make benchmark regressions attributable and comparable",
+  "priority": "P4",
+  "state": "open",
+  "problem": "The suite has no accepted baseline or budget, host validity gate, interleaved comparison, CPU profile or retained-memory attribution; allocation traffic alone cannot explain every regression.",
+  "recommendation": "Define a comparison protocol and budget for representative workloads, and document low-overhead CPU and heap profiling separately from timing.",
+  "scope": [
+    "docs/benchmarks.md"
+  ]
+}

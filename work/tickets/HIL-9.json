@@ -1,0 +1,16 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/hi-lite",
+    "id": "HIL-9"
+  },
+  "title": "Benchmark representative editor work with correctness checks",
+  "priority": "P3",
+  "state": "open",
+  "problem": "Small repeated snippets and two diff fixtures do not establish latency or memory scaling for realistic editor documents, and timed checksums cancel over the 512 repetitions and are not checked against expected output.",
+  "recommendation": "Define representative document and diff sizes with correctness and completed-work checks, then measure scaling.",
+  "scope": [
+    "benches/hi_lite.rs"
+  ]
+}
