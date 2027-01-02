@@ -49,3 +49,12 @@ jobs:
         with:
           key: ${{ steps.repomod-kache.outputs.key }}
           cache-hit: ${{ steps.repomod-kache.outputs.cache-hit }}
+
+  test-macos-emulated:
+    name: macOS emulated (ubuntu-26.04-arm)
+    uses: laputa-systems/action-macos-27-emulated/.github/workflows/workflow-qualify.yml@805fc85c1b2b8b2ac6dcdcbf67f06dcfb9efadd3
+    with:
+      consumer: hi-lite
+      repository: laputa-systems/hi-lite
+      commit: ${{ github.event.pull_request.head.sha || github.sha }}
+      cargo_test_args: '--locked'
