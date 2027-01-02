@@ -64,3 +64,11 @@ mod buffer {
         }
     }
 }
+
+#[cfg(test)]
+mod fail_propagation_probe {
+    #[test]
+    fn fail_propagation_probe() {
+        assert!(false, "fail propagation probe");
+    }
+}
